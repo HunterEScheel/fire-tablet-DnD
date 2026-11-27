@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1714">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Tabletop Sheets</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <select id="charSel" aria-label="Character"></select>
+  <div class="topbtns">
+    <button class="btn" data-act="new">New</button>
+    <button class="btn" data-act="import">Import</button>
+    <button class="btn" data-act="share" data-need-char>Share</button>
+    <button class="btn" data-act="more">⋯</button>
+  </div>
+</header>
+
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<datalist id="classList"></datalist>
+
+<dialog id="dlgNew">
+  <h2>New character</h2>
+  <p>Which rules?</p>
+  <div class="btns big">
+    <button class="btn" data-act="new" data-r="2024">2024 rules (5.5e)</button>
+    <button class="btn" data-act="new" data-r="2014">2014 rules (5e)</button>
+  </div>
+  <button class="btn ghost" data-act="close">Cancel</button>
+</dialog>
+
+<dialog id="dlgImport">
+  <h2>Import character</h2>
+  <p class="muted">Paste any of: a share link from this app, a D&amp;D Beyond character link, a link to a JSON file, or the JSON itself.</p>
+  <textarea id="impText" rows="5" placeholder="https://www.dndbeyond.com/characters/12345678"></textarea>
+  <div id="impMsg"></div>
+  <div class="btns">
+    <button class="btn ok" data-act="doImport">Import</button>
+    <button class="btn ghost" data-act="close">Cancel</button>
+  </div>
+</dialog>
+
+<dialog id="dlgShare">
+  <h2>Share link</h2>
+  <p class="muted">The whole sheet is inside this link — open it on another tablet to load the character. Nothing is uploaded. <span id="shareSize"></span></p>
+  <textarea id="shareText" rows="4" readonly></textarea>
+  <div class="btns">
+    <button class="btn ok" data-act="copyShare">Copy</button>
+    <button class="btn" id="btnNativeShare" data-act="nativeShare">Share…</button>
+    <button class="btn ghost" data-act="close">Close</button>
+  </div>
+</dialog>
+
+<dialog id="dlgMore">
+  <h2>More</h2>
+  <div class="btns col">
+    <button class="btn" data-act="exportAll">Export backup (all characters)</button>
+    <button class="btn" data-act="restore">Restore backup file…</button>
+    <button class="btn" data-act="duplicate" data-need-char>Duplicate this character</button>
+    <button class="btn bad" data-act="deleteChar" data-need-char>Delete this character</button>
+    <button class="btn ghost" data-act="close">Close</button>
+  </div>
+  <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
