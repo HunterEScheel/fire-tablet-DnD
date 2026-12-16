@@ -5,6 +5,8 @@ import { newCharacter, normalize, uid, TEMPLATES, CLASS_NAMES, applyClassSaves }
 import * as store from './store.js';
 import { shareUrl, decodeShare, SHARE_FORMAT } from './share.js';
 import { importFromInput, parseAny } from './importer.js';
+import { createMonsterView } from './monsterview.js';
+import { takeAuthRedirect } from './supa.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -14,6 +16,7 @@ const sign = (n) => (n >= 0 ? '+' : '') + n;
 let chars = store.loadAll();
 let ch = null;
 let tab = store.getPref('tab') || 'main';
+let view = store.getPref('view') === 'monsters' ? 'monsters' : 'sheets';
 let rollMode = 'normal';
 let editSlots = false;
 let D = {};
@@ -240,6 +243,9 @@ function welcome() {
 }
 
 function render() {
+  document.body.classList.toggle('mon', view === 'monsters');
+  $('#viewBtn').textContent = view === 'monsters' ? 'Sheets' : 'Monsters';
+  if (view === 'monsters') { monsters.enter(); return; }
   updateCharSelect();
   if (!ch) { $('#app').innerHTML = welcome(); return; }
   D = derive(ch);
@@ -275,6 +281,7 @@ function updateCharSelect() {
 }
 
 function select(id) {
+  view = 'sheets'; store.setPref('view', view);
   ch = chars[id] || null;
   store.setPref('current', ch ? ch.id : null);
   render();
@@ -369,6 +376,7 @@ const handlers = {
     openDlg('#dlgShare');
   },
   more() { openDlg('#dlgMore'); },
+  view() { view = view === 'monsters' ? 'sheets' : 'monsters'; store.setPref('view', view); render(); window.scrollTo(0, 0); },
   close(b) { closeDlg(b); },
   tab(b) { tab = b.dataset.t; store.setPref('tab', tab); renderTab(); },
   roll(b) {
@@ -499,6 +507,9 @@ const handlers = {
   },
 };
 
+const monsters = createMonsterView({ $, $$, esc, toast, openDlg, closeDlg, rollExpr, d20Random });
+Object.assign(handlers, monsters.handlers);
+
 function closeDlgIfOpen(el) { const d = el.closest('dialog'); if (d) closeDlg(el); }
 
 function ddbHelp(url) {
@@ -589,6 +600,12 @@ window.addEventListener('hashchange', loadFromHash);
 $('#classList').innerHTML = CLASS_NAMES.map((n) => `<option value="${n}">`).join('');
 const cur = store.getPref('current');
 ch = chars[cur] || Object.values(chars)[0] || null;
+// Coming back from Supabase sign-in: the tokens are in the hash.
+const auth = takeAuthRedirect();
+if (auth) {
+  view = 'monsters'; store.setPref('view', view);
+  if (auth === 'signed-in') { toast('Signed in', 'ok'); monsters.afterSignIn(); } else toast(`Sign-in failed: ${esc(auth)}`, 'bad');
+}
 render();
 loadFromHash();
 

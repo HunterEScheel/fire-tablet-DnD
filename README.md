@@ -16,6 +16,7 @@ animations and no ads, and it works offline once loaded. This makes it much ligh
   - **Share link:** the whole character is compressed into the URL (`#c=…`). Open the link on another tablet to load it. Nothing is uploaded.
   - **D&D Beyond link:** paste `dndbeyond.com/characters/12345678`. If D&D Beyond blocks the direct fetch, the app gives a 3-step copy/paste fallback. The character must be **Public**.
   - **JSON URL:** use `https://your-site/#url=https://…/character.json`, or paste any JSON link.
+- **Monsters (bestiary):** tap **Monsters** in the top bar for statblocks: the 325 SRD 5.1 monsters plus your own. Search, filter by terrain, CR and source, and tap any attack bonus, damage dice, ability, save or skill to roll it (with Adv/Dis). The bestiary lives in the shared jaeg.click Supabase project (`hexmap.bestiary`), so the Guild Hexmap rolls its random encounters from the same monsters. Everyone can read it, and it stays readable offline from the last copy loaded. Only the site admin can add, edit, duplicate or delete monsters, after **Admin sign in** (GitHub, Discord or an email link). Each monster's **terrains** decide which hexes it can be rolled in on the Hexmap: `any` means every terrain, and no terrain means it is never rolled.
 - **Saves instantly** to the tablet, and flushes when the app is backgrounded (Fire OS kills background tabs aggressively). Use ⋯ → Export backup for a file backup.
 
 ## Hosting (one time)
@@ -25,6 +26,13 @@ The tablets need a URL. Free option with GitHub Pages:
 3. The site appears at `https://<user>.github.io/fire-tablet-DnD/`.
 
 Any static host works (Netlify, Cloudflare Pages, a NAS). It must be **https** for offline mode.
+
+## Monsters setup (one time)
+1. Run `hexmap_0010_bestiary_statblocks.sql` and then `hexmap_0011_bestiary_srd_seed.sql` (from `supabase/migrations/` in the jaeg.click repo) in the Supabase SQL editor.
+2. Put the project URL and anon key in `js/config.js` (Supabase → Project Settings → API). Both are public: the database's row-level security decides who can write.
+3. Add this app's URL (for example `https://<user>.github.io/fire-tablet-DnD/`) to Supabase → Authentication → URL Configuration → Redirect URLs, so admin sign-in returns here.
+
+Until `js/config.js` is filled in, the Monsters screen says it isn't set up. Character sheets don't need any of this.
 
 ## Install on each Fire HD 10
 1. Open the URL in **Silk**.
