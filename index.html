@@ -12,12 +12,13 @@
 </head>
 <body>
 <header class="top">
-  <select id="charSel" aria-label="Character"></select>
+  <select id="charSel" class="sheet-only" aria-label="Character"></select>
   <div class="topbtns">
-    <button class="btn" data-act="new">New</button>
-    <button class="btn" data-act="import">Import</button>
-    <button class="btn" data-act="share" data-need-char>Share</button>
-    <button class="btn" data-act="more">⋯</button>
+    <button class="btn" id="viewBtn" data-act="view">Monsters</button>
+    <button class="btn sheet-only" data-act="new">New</button>
+    <button class="btn sheet-only" data-act="import">Import</button>
+    <button class="btn sheet-only" data-act="share" data-need-char>Share</button>
+    <button class="btn sheet-only" data-act="more">⋯</button>
   </div>
 </header>
 
@@ -67,6 +68,19 @@
     <button class="btn ghost" data-act="close">Close</button>
   </div>
   <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+</dialog>
+
+<dialog id="dlgSignIn">
+  <h2>Admin sign in</h2>
+  <p class="muted">Only the site admin can add or edit monsters. Everyone can read them.</p>
+  <div class="btns col">
+    <button class="btn" data-act="mProvider" data-p="github">Sign in with GitHub</button>
+    <button class="btn" data-act="mProvider" data-p="discord">Sign in with Discord</button>
+  </div>
+  <p class="muted">Or get a sign-in link by email:</p>
+  <div class="row"><input id="signEmail" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" data-act="mMagic">Send link</button></div>
+  <p id="signMsg" class="hint"></p>
+  <button class="btn ghost" data-act="close">Cancel</button>
 </dialog>
 
 <script type="module" src="js/app.js"></script>

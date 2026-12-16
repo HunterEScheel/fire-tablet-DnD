@@ -1,8 +1,9 @@
 // Offline support. Stale-while-revalidate: instant load from cache, updates land on next open.
-const CACHE = 'sheets-v1';
+const CACHE = 'sheets-v2';
 const ASSETS = [
   './', './index.html', './css/app.css', './manifest.webmanifest',
   './js/app.js', './js/rules.js', './js/model.js', './js/store.js', './js/share.js', './js/importer.js',
+  './js/monsters.js', './js/monsterview.js', './js/supa.js', './js/config.js',
   './icons/icon-192.png', './icons/icon-512.png',
 ];
 
